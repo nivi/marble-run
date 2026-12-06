@@ -46,7 +46,7 @@ function draw(newFrame){
     for(const [kind,x,y] of sprites) ctx.drawImage(icons[kind],x-26,y-43,52,52);
     if (!previous || state!==previous[0]) {
         const labels = {ready:"Start run",racing:"Pause",paused:"Resume",won:course===5?"Race again":"Next race",timeout:"Try again"};
-        action.innerHTML = "<span>"+(state==="racing"?"Ⅱ":"▶")+"</span>"+labels[state];
+        action.innerHTML = "<span>"+(state==="racing"?"Ⅱ":"▸")+"</span>"+labels[state];
         byId("status").textContent = "● "+stateNames[state].toUpperCase();
         const overlay = byId("result");
         overlay.hidden = !["won","timeout","paused"].includes(state);
